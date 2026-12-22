@@ -1,5 +1,9 @@
 # Karting Oracle Bot V5
 
+![Karting Oracle banner](assets/branding/banner.png)
+
+On startup the bot applies its [logo](assets/branding/logo.png) and banner to its Discord profile. It records the applied artwork in the existing `data` directory to skip repeat uploads.
+
 A Discord bot built with Node.js, TypeScript, `discord.js`, the OpenAI Responses API, and Supabase. Each server chooses one Oracle channel in Discord. V5 persists isolated per-user conversations, daily usage, structured knowledge, questions, answers, edits, votes, moderator verification, verified community knowledge, and an expiring cache of selectively retrieved public karting facts.
 
 V5 adds:

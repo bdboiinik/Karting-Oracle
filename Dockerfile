@@ -20,6 +20,7 @@ RUN npm ci --omit=dev \
     && chown node:node /app/data
 
 COPY --from=build --chown=node:node /app/dist ./dist
+COPY --chown=node:node assets/branding/ ./assets/branding/
 
 USER node
 

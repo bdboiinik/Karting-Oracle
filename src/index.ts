@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { applyBranding } from "./branding.js";
 
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -697,6 +698,9 @@ async function main(): Promise<void> {
 
   client.once(Events.ClientReady, (readyClient) => {
     console.log(`Logged in as ${readyClient.user.tag}.`);
+    void applyBranding(readyClient.user).catch((error: unknown) => {
+      console.error("Could not apply the Discord logo and banner:", safeErrorDetails(error));
+    });
 
     void database
       .checkConnection()
